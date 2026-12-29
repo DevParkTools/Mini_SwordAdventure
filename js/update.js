@@ -1,4 +1,5 @@
 function getDir(){
+if(Duel.on&&qStun>0)return -1;
 if(lastDir>=0&&held[lastDir])return lastDir;
 for(let i=0;i<4;i++)if(held[i])return i;
 return -1;
@@ -18,9 +19,11 @@ P.y=(P.fy+(P.ty-P.fy)*P.mt)*T;
 if(!P.moving){arrive();if(mode!=='play')return}
 }
 if(!P.moving){
+if(!Duel.on){
 if(actB)interact();
 else if(actC)placeBomb();
 else if(actD)usePotion();
+}
 if(mode!=='play')return;
 collectPickups();
 }
@@ -55,8 +58,17 @@ return 0;
 function update(dt){
 if(toastT>0){toastT-=dt;if(toastT<=0)toastEl.style.display='none'}
 if(mode==='paused')return;
+if(Duel.on){
+if(shk>0){shk-=dt*14;if(shk<0)shk=0}
+updateParts(dt);
+updateMusic();
+if(Duel.live)updatePlayer(dt);
+stepDuel(dt);
+return;
+}
 if(mode==='title'){
 titleT+=dt;
+if(Duel.menu){tapStart=false;return}
 if(titleT>.5&&(actA||actB||actC||actD||actE||tapStart))startFromTitle();
 return;
 }

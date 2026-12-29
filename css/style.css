@@ -63,3 +63,6 @@ body.title #dpad,body.title #acts,body.title #gear{display:none}
 #volRow{font-size:12px;gap:2px}
 #volRow input{height:18px;margin:0}
 }
+body.duel #gear,body.duel #acts button:not([data-k=a]){display:none}
+body.duel #acts{grid-template-columns:calc(var(--bd)*1.5);grid-template-rows:calc(var(--bd)*1.5)}
+body.duel #acts button[data-k=a]{width:calc(var(--bd)*1.5);height:calc(var(--bd)*1.5)}

@@ -350,7 +350,9 @@ ctx.fillStyle=cine.col;ctx.globalAlpha=Math.max(0,k-.6)*.8;ctx.fillRect(R(cine.x
 }
 if(ig){ctx.fillStyle='rgba(0,0,0,'+Math.min(.5,ig.t*1.2)+')';ctx.fillRect(0,0,W,H)}
 if(!flags.asleep){
+if(Duel.on)drawFoe();
 drawPlayer(R(P.x),R(P.y));
+if(Duel.on)drawPrince();
 if(opt.grid&&mode==='play'&&!P.moving)drawCursor();
 }
 drawParts();
@@ -371,7 +373,7 @@ if(mode==='over'){
 ctx.fillStyle='rgba(0,0,0,'+Math.max(0,Math.min(1,(2.4-overT-.6)/1.4))+')';
 ctx.fillRect(0,0,W,H);
 }
-drawHud();
+if(!Duel.on)drawHud();
 dctx.imageSmoothingEnabled=true;
 dctx.drawImage(bcv,0,0,cv.width,cv.height);
 if(mode==='slide'){

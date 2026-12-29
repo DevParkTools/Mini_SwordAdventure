@@ -216,7 +216,7 @@ if(SOLID[id]||npcAt(nx,ny))return;
 const b=blockAt(nx,ny);
 if(b){if(!b.moving)P.bump=b;return}
 if(enemyAt(nx,ny,null)||bossOcc(nx,ny))return;
-startMove(nx,ny,S.hp<4?.19:.15);
+startMove(nx,ny,Duel.on?duelStep():S.hp<4?.19:.15);
 }
 function doPush(b,d){
 const nx=b.tx+DX[d],ny=b.ty+DY[d];

@@ -1,5 +1,5 @@
 function openSettings(){
-if(mode==='paused'||mode==='end')return;
+if(mode==='paused'||mode==='end'||Duel.on||Duel.menu)return;
 prevMode=mode;
 mode='paused';
 held.fill(0);
