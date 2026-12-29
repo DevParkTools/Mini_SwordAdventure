@@ -24,7 +24,7 @@ const sl={d:0,t:0,from:null,to:null,px:0,py:0,tx:0,ty:0};
 const fd={t:0,ph:0,e:null};
 const held=[0,0,0,0];
 let lastDir=-1,actA=false,actB=false,actC=false,actD=false,actE=false,tapUp=false,tapDown=false;
-let cur=rooms.house,mode='intro',lines=null,li=0,after=null,overT=0,toastT=0,lockCd=0,gt=0,tPlay=0,introT=1.6,introMax=1.6,introLines=null,prevMode='play',armed=false,titleBack='intro',titleT=0,titleToast='',tapStart=false,titleStars=null;
+let cur=rooms.house,mode='intro',lines=null,li=0,after=null,overT=0,toastT=0,lockCd=0,gt=0,tPlay=0,introT=1.6,introMax=1.6,introLines=null,prevMode='play',titleBack='intro',titleT=0,titleToast='',tapStart=false,titleStars=null;
 let ig=null,hs=0,shk=0,deaths=0;
 const cine={t:0,m:1,x:0,y:0,rt:0,col:'#ffd54f'};
 const PARTS=[];

@@ -135,13 +135,13 @@ if(Q.att>.1&&!Q.hitP&&P.inv<=0&&swingHits(Q,Q.ad,P)){Q.hitP=true;takeHit()}
 if(Q.stun>0||Q.moving)return;
 if(Q.wu>0){
 Q.wu-=dt;
-if(Q.wu<=0){Q.att=.24;Q.ad=Q.dir;Q.hitP=false;Q.cd=[1.3,.85,.5][lv];beep(520,.06,'triangle')}
+if(Q.wu<=0){Q.att=.24;Q.ad=Q.dir;Q.hitP=false;Q.cd=[1.5,1,.65][lv];beep(520,.06,'triangle')}
 return;
 }
 const mine=Z.own===1-qMe,dx=P.x-Q.x,dy=P.y-Q.y,md=Math.abs(dx)+Math.abs(dy);
 if(!mine&&Q.cd<=0&&Q.att<=0&&P.inv<=0&&md<24&&(Z.own===qMe||qRnd()<[.02,.05,.1][lv])){
 Q.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);
-Q.wu=[.34,.2,.1][lv];
+Q.wu=[.45,.3,.19][lv];
 return;
 }
 let gx,gy;
@@ -219,7 +219,7 @@ ctx.fillStyle='#ffd23c';ctx.fillRect(x+5,y-13+k,6,2);ctx.fillRect(x+6,y-11+k,4,2
 Duel.setup({
 game:'Mini_SwordAdventure',title:'저하 먼저 모시기',desc:'도망 다니는 세자 저하를 붙잡아 내 집 마루로 모셔 오면 1점, 먼저 5점이면 이깁니다. 모시는 동안에는 느려지고, 맞으면 저하를 놓칩니다.',top:6,topTall:8,
 theme:{accent:'#ffd23c',accentInk:'#23202e',bg:'#3b2230',ink:'#fff6e0',line:'#ffd23c'},
-launcher:{text:'대전하기',css:'right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>mode==='title'},
+launcher:{text:'대전하기',css:'right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>!DPSettings.isOpen&&mode==='title'},
 prepare(m){
 if(!qBk)qBk={S:Object.assign({},S),flags:Object.assign({},flags),cur:cur,tx:P.tx,ty:P.ty,dir:P.dir,bow:hasBow};
 qMe=m.me;qRnd=DPMulti.makeRand(m.seed^0x51a7);
@@ -278,4 +278,4 @@ document.body.classList.add('title');
 fit();
 }
 });
-DPRotate.button({css:'right:17px;top:70px',when:()=>mode==='title'&&!Duel.on&&!Duel.menu});
+DPRotate.button({css:'right:17px;top:70px',when:()=>!DPSettings.isOpen&&mode==='title'&&!Duel.on&&!Duel.menu});

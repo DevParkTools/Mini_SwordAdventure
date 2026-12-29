@@ -382,12 +382,3 @@ drawLabels(sl.from,-cx,-cy);
 drawLabels(sl.to,DX[d]*W-cx,DY[d]*H-cy);
 }else if(mode!=='fade'&&mode!=='intro'&&mode!=='over')drawLabels(cur,0,0);
 }
-function labels(){
-bGrid.textContent='격자 표시: '+(opt.grid?'켜짐':'꺼짐');
-bSnd.textContent='소리: '+(opt.snd?'켜짐':'꺼짐');
-bBgm.textContent='배경음악: '+(opt.bgm?'켜짐':'꺼짐');
-volEl.value=opt.vol;volVal.textContent=opt.vol+'%';
-bFS.textContent='전체 화면: '+(document.fullscreenElement?'끄기':'켜기');
-bWipe.textContent=armedW?'정말 삭제할까요? 한 번 더 누르세요':'저장 데이터 삭제';
-bRestart.textContent=armed?'정말 재시작할까요? 한 번 더 누르세요':'재시작';
-}

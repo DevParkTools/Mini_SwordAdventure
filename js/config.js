@@ -32,25 +32,14 @@ ctx.restore();
 }
 const mv=document.getElementById('mv');
 const mh=document.getElementById('mh');
-const bFS=document.getElementById('bFS');
 const stage=document.getElementById('stage');
 const wrap=document.getElementById('wrap');
 const msgEl=document.getElementById('msg');
 const toastEl=document.getElementById('toast');
 const gearEl=document.getElementById('gear');
-const settingsEl=document.getElementById('settings');
 const endEl=document.getElementById('end');
 const endText=document.getElementById('endText');
-const bRestart=document.getElementById('bRestart');
-const bGrid=document.getElementById('bGrid');
-const bSnd=document.getElementById('bSnd');
-const bBgm=document.getElementById('bBgm');
 const actsEl=document.getElementById('acts');
-const bWipe=document.getElementById('bWipe');
-let armedW=false;
-const volEl=document.getElementById('vol');
-const volVal=document.getElementById('volVal');
-const bClose=document.getElementById('bClose');
 const DX=[0,1,0,-1],DY=[-1,0,1,0],EDGE=['up','right','down','left'];
 const CH={'.':0,'#':1,'g':2,'t':3,'w':4,'p':5,',':5,'d':6,'b':7,'B':24,'c':8,'o':9,'u':11,'x':12,'_':13,'%':14,'s':15,'G':16,'L':18,'T':20,'i':21,'n':22,'k':23,'S':19,'R':25,'W':26,'Y':27,'Z':28,'f':29,'C':30,'q':31,'F':32,'r':33,'h':34,'j':35};
 const SOLID=new Uint8Array([0,1,0,1,1,0,0,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,1]);
@@ -59,7 +48,7 @@ const OBJ=new Uint8Array(36);
 const BASEC=[];
 BASEC[0]='#c9a66b';BASEC[1]='#5b4636';BASEC[2]='#4caf50';BASEC[3]='#4caf50';BASEC[4]='#1976d2';BASEC[5]='#d7b377';BASEC[6]='#2b1b12';BASEC[13]='#3c3f58';BASEC[14]='#1f2133';BASEC[25]='#4a5070';BASEC[26]='#e6d5ae';BASEC[27]='#2e86ab';BASEC[28]='#7a5a3a';BASEC[29]='#e8dcc0';BASEC[31]='#1f2133';BASEC[33]='#8e2b3a';
 let SC=1,DPR=1;
-const opt={grid:false,snd:true,bgm:true,vol:70};
+const opt={grid:false,snd:true,bgm:true,vol:70,ps:1,po:1,lefty:false};
 try{
 const g0=localStorage.getItem('zs_grid'),s0=localStorage.getItem('zs_snd');
 if(g0!==null)opt.grid=g0==='1';
@@ -68,13 +57,15 @@ const b0=localStorage.getItem('zs_bgm');
 if(b0!==null)opt.bgm=b0==='1';
 const v0=parseInt(localStorage.getItem('zs_vol'),10);
 if(v0>=0&&v0<=100)opt.vol=v0;
+const p0=JSON.parse(localStorage.getItem('zs_pad')||'null');
+if(p0){opt.ps=p0.s;opt.po=p0.o;opt.lefty=!!p0.l}
 }catch(e){}
 function saveOpt(){
-try{localStorage.setItem('zs_grid',opt.grid?'1':'0');localStorage.setItem('zs_snd',opt.snd?'1':'0');localStorage.setItem('zs_bgm',opt.bgm?'1':'0');localStorage.setItem('zs_vol',String(opt.vol))}catch(e){}
+try{localStorage.setItem('zs_grid',opt.grid?'1':'0');localStorage.setItem('zs_snd',opt.snd?'1':'0');localStorage.setItem('zs_bgm',opt.bgm?'1':'0');localStorage.setItem('zs_vol',String(opt.vol));localStorage.setItem('zs_pad',JSON.stringify({s:opt.ps,o:opt.po,l:opt.lefty}))}catch(e){}
 }
 const COARSE=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
 function fit(){
-DPR=window.devicePixelRatio||1;
+DPR=DPQuality.ratio;
 const aw=stage.clientWidth,ah=stage.clientHeight;
 let s=Math.min(aw*DPR/W,ah*DPR/H);
 s=Math.max(1,s);

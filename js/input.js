@@ -3,22 +3,9 @@ if(mode==='paused'||mode==='end'||Duel.on||Duel.menu)return;
 prevMode=mode;
 mode='paused';
 held.fill(0);
-armed=false;armedW=false;
-labels();
-settingsEl.style.display='flex';
-}
-function closeSettings(){
-settingsEl.style.display='none';
-armed=false;armedW=false;
-if(mode==='paused')mode=prevMode;
+DPSettings.open();
 }
 gearEl.addEventListener('click',openSettings);
-bClose.addEventListener('click',closeSettings);
-bGrid.addEventListener('click',()=>{opt.grid=!opt.grid;saveOpt();labels()});
-bSnd.addEventListener('click',()=>{opt.snd=!opt.snd;saveOpt();labels()});
-volEl.addEventListener('input',()=>{opt.vol=+volEl.value;volVal.textContent=opt.vol+'%';if(outG)outG.gain.value=opt.vol/100;saveOpt()});
-volEl.addEventListener('change',()=>{ensureAudio();beep(660,.1)});
-bBgm.addEventListener('click',()=>{opt.bgm=!opt.bgm;mCur=null;saveOpt();labels()});
 const canFS=!!(document.documentElement&&document.documentElement.requestFullscreen);
 function toggleFS(){
 if(document.fullscreenElement){document.exitFullscreen()}
@@ -27,29 +14,12 @@ const p=document.documentElement.requestFullscreen();
 if(p&&p.catch)p.catch(()=>{});
 }
 }
-if(canFS){
-bFS.addEventListener('click',toggleFS);
-document.addEventListener('fullscreenchange',labels);
-}else bFS.style.display='none';
-const bRot=document.getElementById('bRot');
-if(DPRotate.can)bRot.addEventListener('click',DPRotate.toggle);
-else bRot.style.display='none';
-bRestart.addEventListener('click',()=>{
-if(armed){try{localStorage.removeItem('zs_run')}catch(e){}location.reload();return}
-armed=true;armedW=false;
-labels();
-});
-bWipe.addEventListener('click',()=>{
-if(armedW){try{localStorage.removeItem('zs_run');localStorage.removeItem('zs_save')}catch(e){}location.reload();return}
-armedW=true;armed=false;
-labels();
-});
 document.getElementById('endBtn').addEventListener('click',()=>{location.reload()});
 const KM={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3};
 addEventListener('keydown',e=>{
 ensureAudio();
 if(e.code==='Escape'){
-if(mode==='paused')closeSettings();else openSettings();
+openSettings();
 e.preventDefault();
 return;
 }
