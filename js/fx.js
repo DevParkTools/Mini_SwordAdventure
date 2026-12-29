@@ -185,7 +185,7 @@ const DPFx = (() => {
     g.imageSmoothingEnabled = smooth;
   }
 
-  let tmp = null, tg = null;
+  let tmp, tg, acc, ag;
   function blur(g, x, y, amt) {
     if (!DPFx.ok || amt <= .003) return;
     const c = g.canvas, k = Math.min(1, 480 / Math.max(c.width, c.height)), w = Math.round(c.width * k), h = Math.round(c.height * k);
@@ -193,16 +193,22 @@ const DPFx = (() => {
     if (tmp.width !== w || tmp.height !== h) { tmp.width = w; tmp.height = h; }
     tg.globalCompositeOperation = 'copy';
     tg.drawImage(c, 0, 0, w, h);
+    if (!acc) { acc = mk(w, h); ag = acc.getContext('2d'); }
+    if (acc.width !== w || acc.height !== h) { acc.width = w; acc.height = h; }
+    const sx = x * k, sy = y * k;
+    for (let i = 1; i <= 5; i++) {
+      const z = 1 + amt * i / 5;
+      ag.globalAlpha = 1 / i;
+      ag.drawImage(tmp, sx - sx * z, sy - sy * z, w * z, h * z);
+    }
     const smooth = g.imageSmoothingEnabled;
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'low';
     g.globalCompositeOperation = 'source-over';
-    for (let i = 1; i <= 5; i++) {
-      const z = 1 + amt * i / 5;
-      g.globalAlpha = Math.min(.5, amt * 8) / (i * .55 + .6);
-      g.drawImage(tmp, x - x * z, y - y * z, c.width * z, c.height * z);
-    }
+    g.globalAlpha = Math.min(.75, amt * 12);
+    g.drawImage(acc, 0, 0, c.width, c.height);
     g.restore();
     g.imageSmoothingEnabled = smooth;
   }
