@@ -278,3 +278,4 @@ document.body.classList.add('title');
 fit();
 }
 });
+DPRotate.button({css:'right:17px;top:70px',when:()=>mode==='title'&&!Duel.on&&!Duel.menu});

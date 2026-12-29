@@ -31,6 +31,9 @@ if(canFS){
 bFS.addEventListener('click',toggleFS);
 document.addEventListener('fullscreenchange',labels);
 }else bFS.style.display='none';
+const bRot=document.getElementById('bRot');
+if(DPRotate.can)bRot.addEventListener('click',DPRotate.toggle);
+else bRot.style.display='none';
 bRestart.addEventListener('click',()=>{
 if(armed){try{localStorage.removeItem('zs_run')}catch(e){}location.reload();return}
 armed=true;armedW=false;
