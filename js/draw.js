@@ -379,8 +379,7 @@ drawParts();
 ctx.restore();
 if(cur.kind==='out'&&!flags.dawn){ctx.fillStyle='rgba(20,24,90,.2)';ctx.fillRect(0,0,W,H)}
 else if(cur.kind==='dun'){ctx.fillStyle='rgba(0,0,20,.18)';ctx.fillRect(0,0,W,H)}
-if(B.flash>.12)DPFx.blur(ctx,(B.tx*T+8)*4,(B.ty*T+8)*4,(B.flash-.12)*.35);
-if(B.flash>.22){ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(0,0,W,H)}
+if(B.flash>.22){ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(0,0,W,H)}
 if(mode==='fade'){
 ctx.fillStyle='rgba(0,0,0,'+(fd.ph===0?fd.t:1-fd.t)+')';
 ctx.fillRect(0,0,W,H);
