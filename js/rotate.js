@@ -68,9 +68,9 @@
       if (location.search) history.replaceState(null, '', location.pathname);
       frame.contentWindow.focus();
     });
+    frame.src = location.pathname + (location.search ? location.search + '&' : '?') + 'dpframe=1';
     document.body.append(safe, frame);
     layout();
-    frame.src = location.pathname + (location.search ? location.search + '&' : '?') + 'dpframe=1';
     addEventListener('resize', layout);
     addEventListener('orientationchange', () => setTimeout(layout, 250));
     return;
