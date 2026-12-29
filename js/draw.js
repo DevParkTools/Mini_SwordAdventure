@@ -67,10 +67,14 @@ const tired=S.hp>0&&S.hp<4&&!posing,hy=tired?1+(((gt*5)|0)&1):0,by=tired?1:0;
 shadow(x,y,12);
 spr(ctx,posing?'ppose':tired&&!P.moving?PTIRED[d]:PSPR[d][P.moving?(a?1:2):0],x-4,y-6+hy-by);
 if(tired){ctx.fillStyle='#81d4fa';ctx.fillRect(x+13,y+2+(((gt*6)|0)%3)*2,1,2)}
+if(!(P.att>0))bladeRib.clear();
 if(P.att>0&&!posing){
 const cx=x+8,cy=y+9,base=P.ad===0?-1.5708:P.ad===1?0:P.ad===2?1.5708:3.1416;
 const q=1-P.att/.24,an=base+(q*2-1)*1.15;
-for(let k=3;k>=1;k--){
+if(DPFx.ok){
+bladeRib.push(cx+Math.cos(an)*12,cy+Math.sin(an)*12);
+bladeRib.draw(ctx,7,flags.sword2?'#ffe082':'#ffffff',.8);
+}else for(let k=3;k>=1;k--){
 const a2=an-(q*2-1>=0?1:-1)*.22*k,rr=11;
 ctx.fillStyle='rgba(255,255,255,'+(.5-k*.12)+')';
 ctx.fillRect(R(cx+Math.cos(a2)*rr),R(cy+Math.sin(a2)*rr),2,2);
@@ -211,12 +215,27 @@ const b=r.blocks;
 for(let i=0;i<b.length;i++)if(b[i].tx===tx&&b[i].ty===ty)return true;
 return false;
 }
+const flowW=new DPFx.Water('#ffffff',.55,.5),bladeRib=new DPFx.Ribbon(12);
+function drawFlow(r,ox,oy){
+const a=r.an;
+if(!r.wp){
+r.wp=new Path2D();r.wn=0;
+for(let i=0;i<a.length;i+=3)if(a[i+2]===4){r.wp.rect(a[i],a[i+1],T,T);r.wn++}
+}
+if(!r.wn)return;
+ctx.save();ctx.translate(ox,oy);
+ctx.fillStyle=flowW.pattern(ctx,gt);
+ctx.fill(r.wp);
+ctx.restore();
+}
 function drawAnim(r,ox,oy){
 const a=r.an;
+if(DPFx.ok)drawFlow(r,ox,oy);
 for(let i=0;i<a.length;i+=3){
 const x=a[i]+ox,y=a[i+1]+oy,id=a[i+2];
 if(x<-T||y<-T||x>W||y>H)continue;
 if(id===4){
+if(DPFx.ok)continue;
 const ph=((gt*3+a[i]*.37+a[i+1]*.21)|0)&3;
 ctx.fillStyle='rgba(255,255,255,.7)';
 if(ph===0)ctx.fillRect(x+3,y+5,3,1);
@@ -360,6 +379,7 @@ drawParts();
 ctx.restore();
 if(cur.kind==='out'&&!flags.dawn){ctx.fillStyle='rgba(20,24,90,.2)';ctx.fillRect(0,0,W,H)}
 else if(cur.kind==='dun'){ctx.fillStyle='rgba(0,0,20,.18)';ctx.fillRect(0,0,W,H)}
+if(B.flash>.12)DPFx.blur(ctx,(B.tx*T+8)*4,(B.ty*T+8)*4,(B.flash-.12)*.35);
 if(B.flash>.22){ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(0,0,W,H)}
 if(mode==='fade'){
 ctx.fillStyle='rgba(0,0,0,'+(fd.ph===0?fd.t:1-fd.t)+')';

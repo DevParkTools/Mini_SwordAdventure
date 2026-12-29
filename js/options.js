@@ -6,10 +6,12 @@ document.body.classList.toggle('lefty',opt.lefty);
 fit();
 }
 DPQuality.onChange(fit);
+DPFx.changed=()=>{for(const q of caches)q.r=null};
 DPSettings.setup({
 theme:{bg:'#2a1a20',text:'#fff3dc',accent:'#ffcf4a',accentText:'#2a1a20',line:'#120a0d',off:'#7a5560'},
 onChange:saveOpt,
 rows:[
+DPFx.row,
 {tab:'sound',type:'toggle',label:'소리 끄기',get:()=>!opt.snd,set:v=>{opt.snd=!v}},
 {tab:'sound',type:'range',label:'소리 크기',min:0,max:100,step:5,format:v=>v+'%',get:()=>opt.vol,set:v=>{opt.vol=v;if(outG)outG.gain.value=v/100},done:()=>{ensureAudio();beep(660,.1)}},
 {tab:'sound',type:'toggle',label:'배경음',get:()=>opt.bgm,set:v=>{opt.bgm=v;mCur=null}},
